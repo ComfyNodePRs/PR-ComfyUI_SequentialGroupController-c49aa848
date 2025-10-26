@@ -1,0 +1,8 @@
+# Sequential Group Controller - Requirements
+#
+# This node uses only Python standard library, so no additional
+# packages are required beyond base ComfyUI dependencies.
+#
+# If you encounter any issues, ensure you have:
+# - Python 3.8+
+# - ComfyUI core dependencies installed

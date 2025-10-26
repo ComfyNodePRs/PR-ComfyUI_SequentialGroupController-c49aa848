@@ -1,0 +1,187 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "SequentialGroupControllerV2",
+      "pos": [100, 100],
+      "size": [450, 400],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "iteration",
+          "type": "INT",
+          "links": [1],
+          "slot_index": 0
+        },
+        {
+          "name": "active_groups",
+          "type": "STRING",
+          "links": [2],
+          "slot_index": 1
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SequentialGroupControllerV2",
+        "sgc_v2_iteration": 0
+      },
+      "widgets_values": [
+        "Auto-Mute",
+        false,
+        -1,
+        true,
+        "1",
+        true,
+        "2+"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ShowText|pysssss",
+      "pos": [600, 100],
+      "size": [350, 200],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [""]
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [100, 550],
+      "size": [450, 160],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "RUN ONCE GROUP\n\nThis group has range \"1\" - it will ONLY run on the first queue.\n\nAfter the first run, all nodes in this group will be MUTED (not executed).\n\nUse this for: initial setup, loading models, one-time configuration"
+      ],
+      "color": "#2a9d8f",
+      "bgcolor": "#206e63"
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveNode",
+      "pos": [150, 750],
+      "size": [350, 80],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "Example Node (runs once)",
+      "properties": {},
+      "widgets_values": [
+        1,
+        "fixed"
+      ],
+      "color": "#2a9d8f",
+      "bgcolor": "#206e63"
+    },
+    {
+      "id": 5,
+      "type": "Note",
+      "pos": [600, 550],
+      "size": [450, 160],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "LOOP FOREVER GROUP\n\nThis group has range \"2+\" - it will run from iteration 2 onwards, FOREVER.\n\nOn the first queue, this group will be MUTED.\nFrom the second queue onwards, this group will be ACTIVE.\n\nUse this for: main processing loop, repeated operations"
+      ],
+      "color": "#f4a261",
+      "bgcolor": "#c47a3f"
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveNode",
+      "pos": [650, 750],
+      "size": [350, 80],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "Example Node (loops forever)",
+      "properties": {},
+      "widgets_values": [
+        2,
+        "fixed"
+      ],
+      "color": "#f4a261",
+      "bgcolor": "#c47a3f"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "INT"],
+    [2, 1, 1, 2, 0, "STRING"],
+    [3, 1, 2, 2, 0, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "Run Once",
+      "bounding": [80, 530, 490, 320],
+      "color": "#2a9d8f",
+      "font_size": 24,
+      "locked": false
+    },
+    {
+      "title": "Loop Forever",
+      "bounding": [580, 530, 490, 320],
+      "color": "#f4a261",
+      "font_size": 24,
+      "locked": false
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0,
+      "offset": [0, 0]
+    }
+  },
+  "version": 0.4
+}
